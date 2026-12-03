@@ -10,11 +10,11 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OffSub extends AbstractPlayerSub {
+public class DisableSub extends AbstractPlayerSub {
 
-    @Getter private final String IDENTIFIER = "off";
+    @Getter private final String IDENTIFIER = "disable";
 
-    public OffSub(DeathHolos main) {
+    public DisableSub(DeathHolos main) {
         super(main, null, 1, 1);
     }
 
@@ -30,8 +30,9 @@ public class OffSub extends AbstractPlayerSub {
 
         Player player = (Player) sender;
 
-        dataManager.updatePlayer(player.getUniqueId(), null);
-        sendMessage(sender, messageManager.get(Message.HOLOOFF));
+//        dataManager.updatePlayer(player.getUniqueId(), null);
+        dataManager.disablePlayerHologram(player.getUniqueId());
+        sendMessage(sender, messageManager.get(Message.HOLODISABLED));
     }
 
     @Override

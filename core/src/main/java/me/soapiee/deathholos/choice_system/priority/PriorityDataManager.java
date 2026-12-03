@@ -3,11 +3,14 @@ package me.soapiee.deathholos.choice_system.priority;
 import me.soapiee.deathholos.choice_system.DataManager;
 import me.soapiee.deathholos.logic.HologramGroup;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 public class PriorityDataManager implements DataManager {
 
-    protected PriorityGroupManager groupManager;
+    private final PriorityGroupManager groupManager;
+    private final Set<UUID> disabledHolos = new HashSet<>();
 
     public PriorityDataManager(PriorityGroupManager groupManager) {
         this.groupManager = groupManager;
@@ -19,6 +22,8 @@ public class PriorityDataManager implements DataManager {
 
     @Override
     public HologramGroup getPlayer(UUID uuid) {
+        if (disabledHolos.contains(uuid)) return null;
+
         HologramGroup group = null;
         int highestPriority = groupManager.getHighestPriority();
         int lowestPriority = groupManager.getLowestPriority();
@@ -42,6 +47,21 @@ public class PriorityDataManager implements DataManager {
 
     @Override
     public void savePlayer(UUID uuid) {
+    }
+
+    @Override
+    public void disablePlayerHologram(UUID uuid){
+        disabledHolos.add(uuid);
+    }
+
+    @Override
+    public void enablePlayerHologram(UUID uuid){
+        disabledHolos.remove(uuid);
+    }
+
+    @Override
+    public boolean hasHoloDisabled(UUID uuid){
+        return disabledHolos.contains(uuid);
     }
 
 }

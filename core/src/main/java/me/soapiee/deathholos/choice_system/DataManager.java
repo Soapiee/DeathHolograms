@@ -12,6 +12,9 @@ public interface DataManager {
     HologramGroup getPlayer(UUID uuid);
     void updatePlayer(UUID uuid, HologramGroup hologramGroup);
     void savePlayer(UUID uuid);
+    void disablePlayerHologram(UUID uuid);
+    void enablePlayerHologram(UUID uuid);
+    boolean hasHoloDisabled(UUID uuid);
 
     default boolean hasAccess(UUID uuid, HologramGroup group) {
         if (group == null) return true;

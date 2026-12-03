@@ -38,6 +38,8 @@ public class AdminSelectSub extends AbstractAdminSub {
         dataManager.updatePlayer(target.getUniqueId(), newGroup);
         sendMessage(sender, messageManager.getWithPlaceholder(Message.ADMINSUCCESSHOLOSELECTED, target.getName(), newGroup.getName(), (sender instanceof ConsoleCommandSender)));
         sendMessage(target, messageManager.getWithPlaceholder(Message.ADMINHOLOCHANGE, newGroup.getName(), false));
+
+        checkHoloEnabled(sender, target);
     }
 
     private Player getTarget(CommandSender sender, String string) {
@@ -73,6 +75,11 @@ public class AdminSelectSub extends AbstractAdminSub {
         }
 
         return true;
+    }
+
+    private void checkHoloEnabled(CommandSender sender, Player target){
+        if (dataManager.hasHoloDisabled(target.getUniqueId()))
+            sendMessage(sender, messageManager.get(Message.HOLODISABLEDWARNING));
     }
 
     @Override
