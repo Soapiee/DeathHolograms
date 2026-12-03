@@ -30,9 +30,18 @@ public class DisableSub extends AbstractPlayerSub {
 
         Player player = (Player) sender;
 
-//        dataManager.updatePlayer(player.getUniqueId(), null);
+        if (isAlreadyDisabled(player)) return;
+
         dataManager.disablePlayerHologram(player.getUniqueId());
         sendMessage(sender, messageManager.get(Message.HOLODISABLED));
+    }
+
+    private boolean isAlreadyDisabled(Player player){
+        boolean isDisabled = dataManager.hasHoloDisabled(player.getUniqueId());
+
+        if (isDisabled) sendMessage(player, messageManager.get(Message.HOLOEALREADYDISABLED));
+
+        return isDisabled;
     }
 
     @Override
