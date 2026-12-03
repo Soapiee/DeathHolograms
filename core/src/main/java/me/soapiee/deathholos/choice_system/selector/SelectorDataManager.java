@@ -7,16 +7,16 @@ import me.soapiee.deathholos.utils.CustomLogger;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class SelectorDataManager implements DataManager {
 
     private final CustomLogger customLogger;
     private final SelectorGroupManager groupManager;
     private final DataHandler dataHandler;
+
     private final Map<UUID, HologramGroup> cachedGroup = new HashMap<>();
+    private final Set<UUID> disabledHolos = new HashSet<>();
 
     public SelectorDataManager(CustomLogger customLogger, SelectorGroupManager groupManager, DataHandler dataHandler) {
         this.customLogger = customLogger;
@@ -26,6 +26,8 @@ public class SelectorDataManager implements DataManager {
 
     @Override
     public HologramGroup getPlayer(UUID uuid) {
+        if (disabledHolos.contains(uuid)) return null;
+
         if (!cachedGroup.containsKey(uuid)) {
             setUpPlayer(uuid);
 
@@ -88,6 +90,21 @@ public class SelectorDataManager implements DataManager {
         } catch (Exception e) {
             customLogger.logToFile(e, "Cannot find player to save cache to");
         }
+    }
+
+    @Override
+    public void disablePlayerHologram(UUID uuid){
+        disabledHolos.add(uuid);
+    }
+
+    @Override
+    public void enablePlayerHologram(UUID uuid){
+        disabledHolos.remove(uuid);
+    }
+
+    @Override
+    public boolean hasHoloDisabled(UUID uuid){
+        return disabledHolos.contains(uuid);
     }
 
 }

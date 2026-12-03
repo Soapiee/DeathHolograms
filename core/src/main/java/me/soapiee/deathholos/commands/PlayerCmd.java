@@ -2,6 +2,8 @@ package me.soapiee.deathholos.commands;
 
 import me.soapiee.deathholos.DeathHolos;
 import me.soapiee.deathholos.choice_system.ChoiceManager;
+import me.soapiee.deathholos.commands.playerCmds.DisableSub;
+import me.soapiee.deathholos.commands.playerCmds.EnableSub;
 import me.soapiee.deathholos.utils.Choices;
 import me.soapiee.deathholos.choice_system.GroupManager;
 import me.soapiee.deathholos.commands.playerCmds.SelectSub;
@@ -26,7 +28,6 @@ public class PlayerCmd implements CommandExecutor, TabCompleter {
     private final Choices choice;
     private final GroupManager groupManager;
 
-    //    private final String PERMISSION = "deathholos.player";
     private final Map<String, SubCmd> subCommands = new HashMap<>();
 
     public PlayerCmd(DeathHolos main) {
@@ -36,6 +37,8 @@ public class PlayerCmd implements CommandExecutor, TabCompleter {
         groupManager = choiceManager.getGroupManager();
 
         register(new ViewSub(main));
+        register(new DisableSub(main));
+        register(new EnableSub(main));
         if (choice == Choices.SELECTOR) register(new SelectSub(main));
     }
 
@@ -77,6 +80,8 @@ public class PlayerCmd implements CommandExecutor, TabCompleter {
             case 1:
                 results.add("help");
                 results.add("view");
+                results.add("enable");
+                results.add("disable");
                 if (choice == Choices.SELECTOR) results.add("select");
                 break;
 
