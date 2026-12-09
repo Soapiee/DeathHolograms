@@ -51,7 +51,7 @@ admin_help:
   - "#17d5eb--------- Admin Help ---------"
   - "#17d5ebKey: < > = Optional | [ ] = Required"
   - "#17d5eb/%cmd_label% reload &7- Reloads the plugin"
-  - "#17d5eb/%cmd_label% select <player> <group id> &7- Changes a players active death hologram")
+  - "#17d5eb/%cmd_label% select <player> <group id> &7- Changes a players active death hologram"
   - "#17d5eb/%cmd_label% spawn <group id> &7- Spawns a hologram at your location, of the specified hologram ID/priority"
 admin_command_death_cause: "testing too much"
 admin_command_killer: "Notch"
